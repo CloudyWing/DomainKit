@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.3.0 (2026-12-23)
+
+### Breaking Changes
+
+- `CloudyWing.DomainKit.EntityFrameworkCore` 相依的 `CloudyWing.Enumeration` 由 0.2.0 升級至 0.3.0。專案若也直接引用 `CloudyWing.Enumeration`，會一併升至 0.3.0，該版的破壞性變更見 [CloudyWing.Enumeration 的 CHANGELOG](https://github.com/CloudyWing/Enumeration/blob/main/CHANGELOG.md)。
+
+### Dependencies
+
+- `CloudyWing.DomainKit.EntityFrameworkCore` 相依的 EF Core 與 Microsoft.Extensions 套件由 10.0.8 升級至 10.0.16。
+
 ## v0.2.0 (2026-11-09)
 
 ### Breaking Changes
