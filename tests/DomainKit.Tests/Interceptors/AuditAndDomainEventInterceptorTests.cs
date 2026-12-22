@@ -323,7 +323,7 @@ public sealed class AuditAndDomainEventInterceptorTests {
         aggregate.RaiseIntegrationEvent();
         database.DbContext.AuditedAggregates.Add(aggregate);
 
-        Assert.ThrowsAsync<DbUpdateException>(
+        await Assert.ThrowsAsync<DbUpdateException>(
             async () => await unitOfWork.SaveChangesAsync()
         );
 

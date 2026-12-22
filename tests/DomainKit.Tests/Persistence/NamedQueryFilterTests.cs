@@ -78,7 +78,7 @@ public sealed class NamedQueryFilterTests {
             IgnoreSoftDeleteFilterOnly = true
         };
 
-        Assert.ThrowsAsync<InvalidOperationException>(async () => await sut.CountAsync());
+        await Assert.ThrowsAsync<InvalidOperationException>(async () => await sut.CountAsync());
     }
 
     [Test]

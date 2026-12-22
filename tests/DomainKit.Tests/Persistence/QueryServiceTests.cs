@@ -92,8 +92,8 @@ public sealed class QueryServiceTests {
     }
 
     [Test]
-    public void GetSingleAsync_WithMultipleMatches_ThrowsInvalidOperationException() {
-        Assert.ThrowsAsync<InvalidOperationException>(
+    public async Task GetSingleAsync_WithMultipleMatches_ThrowsInvalidOperationExceptionAsync() {
+        await Assert.ThrowsAsync<InvalidOperationException>(
             async () => {
                 await using TestDatabase database = await CreateSeededDatabaseAsync();
                 AuditedAggregateQueryService sut = new(database.DbContext) {

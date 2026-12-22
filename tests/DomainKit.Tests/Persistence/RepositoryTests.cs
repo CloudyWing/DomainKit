@@ -168,7 +168,7 @@ public sealed class RepositoryTests {
         IUnitOfWork unitOfWork = database.Services.GetRequiredService<IUnitOfWork>();
         Repository<TestDbContext, HardDeleteEntity, Guid> sut = new(database.DbContext, unitOfWork);
 
-        Assert.ThrowsAsync<EntityNotFoundException>(
+        await Assert.ThrowsAsync<EntityNotFoundException>(
             async () => await sut.GetAsync(Guid.CreateVersion7())
         );
     }
