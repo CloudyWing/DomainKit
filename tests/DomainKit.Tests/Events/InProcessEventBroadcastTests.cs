@@ -77,7 +77,7 @@ public sealed class InProcessEventBroadcastTests {
     }
 
     [Test]
-    public void PublishAsync_CanceledTokenAndHandlerCanceled_PropagatesCancellation() {
+    public async Task PublishAsync_CanceledTokenAndHandlerCanceled_PropagatesCancellationAsync() {
         InProcessEventBroadcast sut = new();
         using CancellationTokenSource cancellationTokenSource = new();
         cancellationTokenSource.Cancel();
@@ -85,7 +85,7 @@ public sealed class InProcessEventBroadcastTests {
             (_, cancellationToken) => Task.FromCanceled(cancellationToken)
         );
 
-        Assert.CatchAsync<OperationCanceledException>(async () => await sut.PublishAsync(
+        await Assert.CatchAsync<OperationCanceledException>(async () => await sut.PublishAsync(
             new TestIntegrationEvent(Guid.CreateVersion7()),
             cancellationTokenSource.Token
         ));

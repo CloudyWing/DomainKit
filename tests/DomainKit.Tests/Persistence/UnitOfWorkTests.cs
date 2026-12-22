@@ -36,7 +36,7 @@ public sealed class UnitOfWorkTests {
         IUnitOfWork sut = database.Services.GetRequiredService<IUnitOfWork>();
         using CancellationTokenSource cancellationTokenSource = new();
 
-        Assert.ThrowsAsync<InvalidOperationException>(async () => await sut.UseTransactionAsync(
+        await Assert.ThrowsAsync<InvalidOperationException>(async () => await sut.UseTransactionAsync(
             async cancellationToken => {
                 database.DbContext.HardDeleteEntities.Add(
                     new HardDeleteEntity {
@@ -115,7 +115,7 @@ public sealed class UnitOfWorkTests {
         await firstUnitOfWork.SaveChangesAsync();
         second.Name = "Second";
 
-        ConcurrencyConflictException? exception = Assert.ThrowsAsync<ConcurrencyConflictException>(
+        ConcurrencyConflictException? exception = await Assert.ThrowsAsync<ConcurrencyConflictException>(
             async () => await secondUnitOfWork.SaveChangesAsync()
         );
 

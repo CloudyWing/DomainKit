@@ -29,7 +29,7 @@ public sealed class UnitOfWorkExtensionsTests {
         await using TestDatabase database = await TestDatabase.CreateAsync();
         IUnitOfWork sut = database.Services.GetRequiredService<IUnitOfWork>();
 
-        Assert.ThrowsAsync<InvalidOperationException>(async () => await sut.UseResilientTransactionAsync(
+        await Assert.ThrowsAsync<InvalidOperationException>(async () => await sut.UseResilientTransactionAsync(
             async cancellationToken => {
                 database.DbContext.HardDeleteEntities.Add(new HardDeleteEntity { Name = "Rollback" });
                 await sut.SaveChangesAsync(cancellationToken: cancellationToken).ConfigureAwait(false);
@@ -92,7 +92,7 @@ public sealed class UnitOfWorkExtensionsTests {
         bool executorCalled = false;
         database.DbContext.HardDeleteEntities.Add(new HardDeleteEntity { Name = "Pending" });
 
-        Assert.ThrowsAsync<InvalidOperationException>(async () => await sut.UseResilientTransactionAsync(
+        await Assert.ThrowsAsync<InvalidOperationException>(async () => await sut.UseResilientTransactionAsync(
             _ => {
                 executorCalled = true;
                 return Task.CompletedTask;
@@ -154,10 +154,10 @@ public sealed class UnitOfWorkExtensionsTests {
     }
 
     [Test]
-    public void UseResilientTransactionAsync_ForeignUnitOfWork_ThrowsNotSupportedException() {
+    public async Task UseResilientTransactionAsync_ForeignUnitOfWork_ThrowsNotSupportedExceptionAsync() {
         IUnitOfWork sut = Substitute.For<IUnitOfWork>();
 
-        Assert.ThrowsAsync<NotSupportedException>(async () => await sut.UseResilientTransactionAsync(
+        await Assert.ThrowsAsync<NotSupportedException>(async () => await sut.UseResilientTransactionAsync(
             _ => Task.CompletedTask
         ));
     }

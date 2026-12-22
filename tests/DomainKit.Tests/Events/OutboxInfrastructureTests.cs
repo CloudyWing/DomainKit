@@ -191,7 +191,7 @@ public sealed class OutboxInfrastructureTests {
         await using TestDatabase database = await TestDatabase.CreateAsync(registerHandlers: true);
         IUnitOfWork unitOfWork = database.Services.GetRequiredService<IUnitOfWork>();
 
-        Assert.ThrowsAsync<InvalidOperationException>(async () => await unitOfWork.UseTransactionAsync(
+        await Assert.ThrowsAsync<InvalidOperationException>(async () => await unitOfWork.UseTransactionAsync(
             async cancellationToken => {
                 await AddIntegrationEventAsync(database);
                 throw new InvalidOperationException("Rollback transaction.");

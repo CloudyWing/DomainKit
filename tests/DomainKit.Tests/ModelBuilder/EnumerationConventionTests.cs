@@ -68,8 +68,8 @@ public sealed class EnumerationConventionTests {
     }
 
     [Test]
-    public void WithoutEnumerationConventions_ModelCreationThrowsInvalidOperationException() {
-        Assert.ThrowsAsync<InvalidOperationException>(
+    public async Task WithoutEnumerationConventions_ModelCreationThrowsInvalidOperationExceptionAsync() {
+        await Assert.ThrowsAsync<InvalidOperationException>(
             async () => {
                 await using SqliteConnection connection = new("Data Source=:memory:");
                 await connection.OpenAsync().ConfigureAwait(false);

@@ -62,7 +62,7 @@ public sealed class TenantPersistenceTests {
         await dbContext.Database.EnsureCreatedAsync();
         dbContext.Entities.Add(new TenantEntity(Guid.CreateVersion7(), "Missing"));
 
-        InvalidOperationException? exception = Assert.ThrowsAsync<InvalidOperationException>(
+        InvalidOperationException? exception = await Assert.ThrowsAsync<InvalidOperationException>(
             async () => await dbContext.SaveChangesAsync()
         );
 
